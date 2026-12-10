@@ -100,7 +100,20 @@ command -v btop >/dev/null 2>&1 && alias h='btop'
 command -v lazygit >/dev/null 2>&1 && alias lg='lazygit'
 command -v make >/dev/null 2>&1 && alias m='make'
 command -v docker >/dev/null 2>&1 && alias d='docker'
-command -v yazi >/dev/null 2>&1 && alias y='yazi'
+# y: run yazi; on quit (q), cd into the directory yazi was in. Q quits without cd.
+if command -v yazi >/dev/null 2>&1; then
+  unalias y 2>/dev/null
+  y() {
+    local tmp cwd
+    tmp="$(command mktemp "${TMPDIR:-/tmp}/yazi-cwd.XXXXXX")" || return
+    command yazi "$@" --cwd-file="$tmp"
+    cwd="$(command cat -- "$tmp" 2>/dev/null)"
+    if [ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && [ -d "$cwd" ]; then
+      cd "$cwd" || true
+    fi
+    command rm -f -- "$tmp"
+  }
+fi
 
 if command -v rg >/dev/null 2>&1; then
   alias rg='rg --color=auto'

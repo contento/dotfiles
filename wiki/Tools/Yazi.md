@@ -29,10 +29,10 @@ Config: `yazi/.config/yazi/yazi.toml` → `~/.config/yazi/yazi.toml`
 ## Usage
 
 ```bash
-y        # open yazi (alias in .zshrc)
+y        # open yazi (shell function in shared-aliases.sh)
 ```
 
-Navigate with hjkl. Press `q` to quit and `cd` to the last visited directory (requires the shell function wrapper — Yazi handles this automatically with the `y` alias when configured).
+Navigate with hjkl. Press `q` to quit and `cd` the shell into the directory yazi was in, or `Q` to quit without changing directory. This only works when launched via `y`; plain `yazi` never changes the shell's directory.
 
 ---
 

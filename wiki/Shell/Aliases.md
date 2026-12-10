@@ -95,7 +95,7 @@ Also see [[Tools/Git]] for git config aliases (`lg`, `lga`, `last`, etc.).
 | `cat` | `bat --style=plain --pager=never` | `bat` or `batcat` installed |
 | `catp` | `bat` (with pager) | same |
 | `cd` | zoxide (via `zoxide init --cmd cd`, in each shell's rc) | `zoxide` installed |
-| `y` | `yazi` | `yazi` installed |
+| `y` | `yazi` wrapper — `cd`s into yazi's last directory on `q` (`Q` quits without `cd`) | `yazi` installed |
 | `v` | `nvim .` | always set |
 | `c` | `code .` | always set |
 | `python` | `python3` | `python3` installed |
