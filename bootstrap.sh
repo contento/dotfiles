@@ -116,7 +116,7 @@ install_python() {
         install_with_brew_formula "python@$ver"
     elif [[ -f /etc/debian_version ]]; then
         # deadsnakes PPA provides older/newer Python builds on Ubuntu
-        if ! dpkg-query -W -f='${Status}' "python$ver" 2>/dev/null | grep -q "install ok installed"; then
+        if ! dpkg_installed "python$ver"; then
             if ! apt-cache show "python$ver" >/dev/null 2>&1; then
                 log "**** Adding deadsnakes PPA for Python $ver ..."
                 run_cmd sudo apt-get install -y software-properties-common
@@ -319,6 +319,14 @@ install_with_yay() {
     fi
 }
 
+# True if dpkg reports the package as installed. Captures the output instead of
+# piping into grep -q, which can fail spuriously under pipefail (SC2337).
+dpkg_installed() {
+    local status
+    status=$(dpkg-query -W -f='${Status}' "$1" 2>/dev/null) || return 1
+    [[ "$status" == "install ok installed" ]]
+}
+
 # Native installers take the package name for that manager ($1) and the
 # manifest name ($2, defaults to $1), which is used in logs and as the brew
 # formula to fall back to.
@@ -328,7 +336,7 @@ install_with_apt() {
 
     log "**** Checking if $app is already installed ..."
 
-    if dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q "install ok installed"; then
+    if dpkg_installed "$pkg"; then
         log "**** $app is already installed"
         return 0
     fi
