@@ -103,7 +103,7 @@ command -v docker >/dev/null 2>&1 && alias d='docker'
 # y: run yazi; on quit (q), cd into the directory yazi was in. Q quits without cd.
 if command -v yazi >/dev/null 2>&1; then
   unalias y 2>/dev/null
-  y() {
+  function y {
     local tmp cwd
     tmp="$(command mktemp "${TMPDIR:-/tmp}/yazi-cwd.XXXXXX")" || return
     command yazi "$@" --cwd-file="$tmp"
