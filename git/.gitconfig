@@ -31,6 +31,8 @@
 [credential "https://gist.github.com"]
     helper =
     helper = !gh auth git-credential
+[credential "https://dev.azure.com"]
+    useHttpPath = true
 
 # Machine-specific overrides (not tracked in dotfiles) — must stay last so it wins
 [include]
