@@ -1,71 +1,76 @@
-" XDG support: https://blog.joren.ga/tools/vim-xdg
+" Vim config, XDG layout: https://blog.joren.ga/tools/vim-xdg
+" Older Vim reaches this file through ~/.vimrc.
+set nocompatible
+set encoding=utf-8
+scriptencoding utf-8
 
-if empty($MYVIMRC) | let $MYVIMRC = expand('<sfile>:p') | endif
-
-if empty($XDG_CACHE_HOME)  | let $XDG_CACHE_HOME  = $HOME."/.cache"       | endif
-if empty($XDG_CONFIG_HOME) | let $XDG_CONFIG_HOME = $HOME."/.config"      | endif
-if empty($XDG_DATA_HOME)   | let $XDG_DATA_HOME   = $HOME."/.local/share" | endif
+" --- XDG directories -------------------------------------------------------
+if empty($XDG_CACHE_HOME)  | let $XDG_CACHE_HOME  = $HOME . '/.cache'       | endif
+if empty($XDG_CONFIG_HOME) | let $XDG_CONFIG_HOME = $HOME . '/.config'      | endif
+if empty($XDG_DATA_HOME)   | let $XDG_DATA_HOME   = $HOME . '/.local/share' | endif
 
 set runtimepath^=$XDG_CONFIG_HOME/vim
-set runtimepath+=$XDG_DATA_HOME/vim
-set runtimepath+=$XDG_CONFIG_HOME/vim/after
-
+set runtimepath+=$XDG_DATA_HOME/vim,$XDG_CONFIG_HOME/vim/after
 set packpath^=$XDG_DATA_HOME/vim,$XDG_CONFIG_HOME/vim
 set packpath+=$XDG_CONFIG_HOME/vim/after,$XDG_DATA_HOME/vim/after
 
-let g:netrw_home = $XDG_DATA_HOME."/vim"
-call mkdir($XDG_DATA_HOME."/vim/spell", 'p', 0700)
-set viewdir=$XDG_DATA_HOME/vim/view | call mkdir(&viewdir, 'p', 0700)
+let g:netrw_home = $XDG_DATA_HOME . '/vim'
+for s:dir in [$XDG_DATA_HOME . '/vim/spell', $XDG_DATA_HOME . '/vim/view',
+      \ $XDG_CACHE_HOME . '/vim/swap', $XDG_CACHE_HOME . '/vim/undo']
+  if !isdirectory(s:dir) | call mkdir(s:dir, 'p', 0700) | endif
+endfor
+set viewdir=$XDG_DATA_HOME/vim/view
+if has('viminfo') | set viminfofile=$XDG_DATA_HOME/vim/viminfo | endif
 
-set backupdir=$XDG_CACHE_HOME/vim/backup | call mkdir(&backupdir, 'p', 0700)
-set directory=$XDG_CACHE_HOME/vim/swap   | call mkdir(&directory, 'p', 0700)
-set undodir=$XDG_CACHE_HOME/vim/undo     | call mkdir(&undodir,   'p', 0700)
-
-set tabstop=4
-set nocompatible
-set shiftwidth=4
-syntax on
-filetype plugin indent on
-set term=screen-256color
-set encoding=UTF-8
-set guifont=Delugia\ Regular\ 11
-
-set autoindent
-set bg=dark
-set backspace=indent,eol,start
-set expandtab
-set ignorecase
-set incsearch
-set laststatus=2
-set linebreak
+" --- Files -----------------------------------------------------------------
+" A trailing // names files by full path, so same-named files don't collide.
+set directory=$XDG_CACHE_HOME/vim/swap//
 set nobackup
-set noerrorbells
-set nolist
-set nopaste
-set noswapfile
-set novb
-set nowrap
-set number
-set relativenumber
-set ruler
-set scrolloff=8
-set showmatch
-set shiftwidth=4
-set shortmess=I
-set showcmd
-set showmode
-set sidescroll=1
-set sidescrolloff=7
-set smartcase
-set softtabstop=4
-set undolevels=1000
+if has('persistent_undo')
+  set undodir=$XDG_CACHE_HOME/vim/undo//
+  set undofile
+endif
+
+" --- Editing ---------------------------------------------------------------
+filetype plugin indent on
+set autoindent expandtab tabstop=4 shiftwidth=4 softtabstop=4
+set backspace=indent,eol,start
 set nrformats-=octal
-set vb
-set t_vb=
+set ignorecase smartcase incsearch
 
-highlight ColorColumn ctermbg=black
+" --- Display ---------------------------------------------------------------
+set number relativenumber ruler showcmd showmode showmatch
+set laststatus=2 wildmenu shortmess=I
+set nowrap linebreak sidescroll=1 sidescrolloff=7 scrolloff=8
+set visualbell t_vb=
+set background=dark
+syntax on
 set colorcolumn=80
+highlight ColorColumn ctermbg=black
 
-" Yank without leading characters or newline
-nnoremap <leader>y :normal! "+y`]<CR>
-" Custom paste mapping that handles paste mode
+" --- Clipboard -------------------------------------------------------------
+" <leader>y copies the selection, or in normal mode the current line without
+" its indent and newline.
+if has('clipboard')
+  nnoremap <leader>y ^"+yg_
+  xnoremap <leader>y "+y
+else
+  " No +clipboard (e.g. Debian's `vim` package): pipe to an external tool.
+  if executable('pbcopy')
+    let s:copy = 'pbcopy'
+  elseif !empty($WAYLAND_DISPLAY) && executable('wl-copy')
+    let s:copy = 'wl-copy'
+  elseif !empty($DISPLAY) && executable('xclip')
+    let s:copy = 'xclip -selection clipboard'
+  elseif executable('clip.exe')
+    " WSL: clip.exe expects UTF-16.
+    let s:copy = 'iconv -f utf-8 -t utf-16le | clip.exe'
+  endif
+  if exists('s:copy')
+    function! s:Copy() abort
+      call system(s:copy, @0)
+    endfunction
+    nnoremap <silent> <leader>y ^yg_:call <SID>Copy()<CR>
+    xnoremap <silent> <leader>y y:call <SID>Copy()<CR>
+  endif
+endif
