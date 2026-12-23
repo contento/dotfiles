@@ -45,12 +45,8 @@ After all functions, the following machine-specific guards run:
 
 ## Prompt
 
-```
-user@host: ~/path
-$
-```
-
-Colour: user+host in bright blue (`\e[38;5;39m`), path in slate (`\e[38;5;103m`).
+Starship, the same as zsh (see [[Tools/Starship]]). `.bashrc` sets no `PS1` of its own,
+so without Starship you get the system's default prompt.
 
 ---
 

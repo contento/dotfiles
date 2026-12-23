@@ -1,6 +1,7 @@
 # Scripts
 
-All scripts support `--dry-run` to preview changes without applying them.
+Every script that changes something supports `--dry-run`. `sync-shell-configs.sh` only
+reads files, so it has no such flag.
 
 ---
 
@@ -14,7 +15,7 @@ Cross-platform package installer.
 Options:
   --dry-run       Print what would happen, make no changes
   --no-brew       Skip Homebrew installation (Linux only; required on macOS)
-  --no-terminal   Skip Starship + zsh plugin + TPM installation
+  --no-terminal   Skip Starship + zsh plugin installation
   --minimum       Install only the minimum tool set (default)
   --all           Install the full tool set
   --help          Show help
@@ -26,7 +27,8 @@ By default the script installs only the **minimum** tool set — just enough for
 this dotfiles config to be fully usable:
 
 `stow`, `zsh`, `tmux`, `vim`, `unzip`, `make`, `gcc`, `fzf`, `ripgrep`, `jq`,
-plus Starship and the zsh/tmux plugins. `git` and `curl` are repo prerequisites.
+plus Python 3.12, nvm (with Node), Starship, the zsh plugins and TPM.
+`git` and `curl` are repo prerequisites.
 
 Pass `--all` to install the full ~50-tool catalog (extras for media, system
 monitoring, networking, GitHub CLI, language toolchains, macOS casks, etc.).
@@ -48,7 +50,8 @@ installs brew — it's the only package manager.
    - **Ubuntu** → `apt install`, falls back to `brew install`
    - **Fedora** → `dnf install`, falls back to `brew install`
    - **macOS** → `brew install` + `brew install --cask`
-4. Installs Starship, zsh-autosuggestions, zsh-syntax-highlighting, TPM
+4. Installs Python 3.12, TPM and nvm (with the Node version in `.nvmrc`), in every tier
+5. Installs Starship, zsh-autosuggestions, zsh-syntax-highlighting (unless `--no-terminal`)
 
 ### Package manifest
 
@@ -122,8 +125,8 @@ Options:
 
 ## sync-shell-configs.sh
 
-Detects drift between the bash and zsh shell configs — reports differences in functions,
-tool initializations, and environment variables.
+Detects drift between the bash and zsh shell configs — reports differences in functions
+and tool initializations.
 
 ```
 ./sync-shell-configs.sh [--diff]
@@ -169,7 +172,7 @@ Options:
 | Target | Permission |
 |---|---|
 | `~/.ssh/` | `700` |
-| `~/.ssh/id_rsa*` | `600` |
+| Files directly in `~/.ssh/`, except `*.pub`, `known_hosts*`, `config`, `authorized_keys`, `environment` | `600` |
 
 Works on both macOS (`stat -f`) and Linux (`stat -c`).
 
@@ -208,9 +211,21 @@ Options:
 
 ### Where it writes
 
-Archives land under `$BACKUP_FOLDER` (default
-`~/.local/share/dotfiles/backups/dotfiles_locals/`) as
+Archives land in `$BACKUP_FOLDER/dotfiles_locals/` as
 `dotfiles_locals_<YYYYMMDD_HHMM>.<zip|7z>`.
+
+[shared-env.sh](../shared/.config/shell/shared-env.sh) sets `BACKUP_FOLDER` in every
+shell, using the first match:
+
+| Condition | `BACKUP_FOLDER` |
+|---|---|
+| iCloud Drive exists | `~/Library/Mobile Documents/com~apple~CloudDocs/backups` |
+| `~/OneDrive` exists | `~/OneDrive/backups` |
+| `~/Google Drive` exists | `~/Google Drive/backups` |
+| otherwise | `${XDG_DATA_HOME:-~/.local/share}/backups` |
+
+If the variable is unset when the script runs, it uses
+`${XDG_DATA_HOME:-~/.local/share}/dotfiles/backups`.
 
 ```bash
 # Preview
@@ -225,4 +240,6 @@ Archives land under `$BACKUP_FOLDER` (default
 
 > [!warning] These archives contain private keys
 > Store them somewhere private (encrypted disk, password manager, private remote).
+> With a cloud folder detected, they sync to that provider. Set `BACKUP_FOLDER`
+> for the run to write elsewhere.
 > Never commit a `dotfiles_locals_*` archive to this repo.

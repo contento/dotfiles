@@ -23,13 +23,8 @@ Homebrew is installed automatically by `bootstrap.sh`.
 
 ### Manage packages
 
-```bash
-# Save current installed formulae
-brew leaves > brew/brew.txt
-
-# Restore on a new machine
-xargs brew install < brew/brew.txt
-```
+[packages.txt](../../packages.txt) is the package list. Add a row there and run
+`./bootstrap.sh` (`--all` for `full`-tier rows).
 
 ---
 
@@ -45,16 +40,19 @@ brew install --cask font-fira-code font-fira-code-nerd-font font-delugia-complet
 
 ## macOS-specific packages
 
-Installed from the `brew` column of `packages.txt` (rows with `-` on the Linux columns, or a `cask:` entry):
+These rows of `packages.txt` are macOS only (`-` on every Linux column), installed with `--all`:
 
-- **fzf**, **go**, **neovim**, **node**, **herdr**, **superfile**, **tuios** (brew formulas)
-- **iterm2**, **supacode**, **veracrypt** (needs macFUSE), **zen**, fonts (brew casks)
+- **iterm2**, **supacode** (casks)
+- **font-fira-code-nerd-font**, **font-delugia-complete** (font casks)
+
+**ghostty**, **veracrypt** (needs macFUSE), **zen** and **fonts-firacode** are also casks on
+macOS, and have their own packages on Linux.
 
 ---
 
 ## Notes
 
-- The `OSTYPE` check in `.zshrc` uses `darwin*` to detect macOS
+- `.zprofile` detects macOS with `uname` (`Darwin`); `bootstrap.sh` checks `OSTYPE` for `darwin*`
 - `stat` on macOS uses `-f` format strings (BSD), not `-c` (GNU)
 - `dircolors` is not available on macOS without GNU coreutils — guarded in `.bashrc`
 - `$USERNAME` is not set by default on macOS; `$USER` is used instead

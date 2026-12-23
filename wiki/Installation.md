@@ -65,7 +65,7 @@ cd ~/dotfiles
 The default is **minimum** — just enough for this dotfiles config to be usable:
 
 `stow`, `zsh`, `tmux`, `vim`, `unzip`, `make`, `gcc`, `fzf`, `ripgrep`, `jq`,
-plus Starship + zsh/tmux plugins.
+plus Python 3.12, nvm (with Node), Starship, the zsh plugins and TPM.
 
 On **Linux**, minimum mode also skips installing Homebrew — every minimum
 tool is in apt/dnf/yay, so the brew bootstrap isn't needed. Use `--all` (or

@@ -32,29 +32,39 @@ Config: `nvim/.config/nvim/` → `~/.config/nvim/`
 - `lazyvim.plugins.extras.ui.treesitter-context` — sticky context header
 - `lazyvim.plugins.extras.dap.core` — debug adapter protocol
 
+### Utilities
+- `lazyvim.plugins.extras.util.dot` — dotfile filetypes and tooling
+- `lazyvim.plugins.extras.util.mini-hipatterns` — highlight colors and patterns
+
 ---
 
 ## Custom plugins (`lua/plugins/`)
 
 | File | Plugin(s) |
 |---|---|
-| `alpha.lua` | alpha-nvim (dashboard) |
+| `alpha-nvim.lua` | alpha-nvim (dashboard) |
 | `auto-session.lua` | auto-session (session persistence) |
-| `comment.lua` | comment.nvim |
-| `cyberdream.lua` | cyberdream theme |
-| `fidget.lua` | fidget (LSP progress) |
-| `lualine.lua` | lualine statusline |
+| `comment.nvim.lua` | Comment.nvim |
+| `cyberdream.nvim.lua` | cyberdream theme |
+| `fidget.nvim.lua` | fidget (LSP progress) |
+| `lazyvim.lua` | LazyVim options (sets the colorscheme) |
+| `lualine.nvim.lua` | lualine statusline |
 | `luasnip.lua` | LuaSnip snippets |
-| `mason.lua` | mason (LSP installer) |
-| `noice.lua` | noice (UI replacement for messages/cmdline) |
+| `mason.nvim.lua` | mason (LSP installer) |
+| `modificator.nvim.lua` | modicator (line number color follows mode) |
+| `noice.nvim.lua` | noice (UI replacement for messages/cmdline) |
+| `nui.nvim.lua` | nui (UI components) |
 | `nvim-lspconfig.lua` | LSP configuration |
+| `nvim-notify.lua` | nvim-notify (notifications) |
 | `nvim-tmux-navigation.lua` | seamless nvim↔tmux pane navigation |
-| `nvim-treesitter.lua` | treesitter + textobjects |
-| `package-info.lua` | npm package versions inline |
-| `rose-pine.lua` | rose-pine theme (default) |
-| `snacks.lua` | snacks.nvim utilities |
-| `todo-comments.lua` | TODO/FIXME highlighting |
-| `which-key.lua` | which-key keybinding hints |
+| `nvim-treesitter.lua` | treesitter parsers |
+| `nvim-web-devicons.lua` | file icons |
+| `package-info.nvim.lua` | npm package versions inline |
+| `plenary.nvim.lua` | plenary (Lua library) |
+| `snacks.nvim.lua` | snacks.nvim (explorer and picker show hidden files) |
+| `todo-comments.nvim.lua` | TODO/FIXME highlighting |
+| `virt-column.nvim.lua` | column guide at 120 |
+| `which-key.nvim.lua` | which-key keybinding hints |
 
 ---
 
@@ -76,13 +86,12 @@ Config: `nvim/.config/nvim/` → `~/.config/nvim/`
 
 ## Options (`lua/config/options.lua`)
 
-- `conceallevel = 2` — conceal markdown syntax
-- `cmdheight = 1`
+- `conceallevel = 0` — show markdown syntax as written
+- `cmdheight = 0` — hide the command line when unused
 - Python 3 path set explicitly for pynvim
 
 ---
 
 ## Themes
 
-- **rose-pine** (default)
-- **cyberdream** (alternative, uncomment in config)
+- **cyberdream** (transparent background), set in `lua/plugins/lazyvim.lua`

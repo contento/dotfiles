@@ -61,6 +61,13 @@ not a package manager.
 
 ---
 
+## Python
+
+`bootstrap.sh` installs Python 3.12 (adding the deadsnakes PPA if apt doesn't have it)
+and uses `update-alternatives` to point `python3` at it.
+
+---
+
 ## User management
 
 ```bash

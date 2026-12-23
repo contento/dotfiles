@@ -10,7 +10,7 @@ Config: `yazi/.config/yazi/yazi.toml` → `~/.config/yazi/yazi.toml`
 | Setting | Value |
 |---|---|
 | Hidden files | Shown by default (toggle with `.`) |
-| Layout ratio | 0 : 2 : 3 (no parent, cwd + preview) |
+| Layout ratio | 0 : 2 : 5 (no parent, cwd + preview) |
 | Theme | Rose Pine |
 | Text wrapping | Disabled |
 | Open with | Neovim |

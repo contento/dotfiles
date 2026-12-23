@@ -9,10 +9,10 @@ Config: `starship/.config/starship.toml` → `~/.config/starship.toml`
 
 The prompt is compact — two lines, using the default starship format:
 
-1. **Line 1** — `user@host` + directory (last 3 path components) + git branch / status + active language runtime + command duration (when > 4s).
+1. **Line 1** — `user on host` + directory (last 2 path components) + git branch / status + active language runtime + command duration (when > 4s).
 2. **Line 2** — `➜` on success, `✗` on error.
 
-The directory module shows at most the last 3 path components (`truncation_length = 3`) and prepends `…/` only when truncation actually happened (`truncation_symbol = "…/"`). Shallow paths under `$HOME` keep the leading `~`; deep paths render as `…/parent/child/cwd`.
+The directory module shows at most the last 2 path components (`truncation_length = 2`) and prepends `…/` only when truncation actually happened (`truncation_symbol = "…/"`). Shallow paths under `$HOME` keep the leading `~`; deep paths render as `…/parent/child/cwd`.
 
 ---
 
@@ -21,10 +21,14 @@ The directory module shows at most the last 3 path components (`truncation_lengt
 Installed by `bootstrap.sh` via:
 
 ```bash
-curl -fsSL https://starship.rs/install.sh | sh -s -- --bin-dir /usr/local/bin --force
+installer="$(mktemp)"
+curl -fsSL https://starship.rs/install.sh -o "$installer"
+sh "$installer" --yes
 ```
 
-Initialised in `.zshrc`:
+This is skipped if Starship is already installed or with `--no-terminal`.
+
+Initialised in `.zshrc` (`.bashrc` does the same with `starship init bash`):
 
 ```zsh
 if type starship >/dev/null; then

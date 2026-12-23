@@ -19,7 +19,7 @@ All aliases are defined in `shared/.config/shell/shared-aliases.sh` and sourced 
 | `gpu` | `git push` |
 | `gst` | `git status` |
 
-Also see [[Tools/Git]] for git config aliases (`lg`, `lga`, `last`, etc.).
+Also see [[Tools/Git]] for git config aliases (`git lg`, `git last`, etc.).
 
 ---
 

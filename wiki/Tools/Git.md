@@ -1,6 +1,14 @@
 # Git
 
-Config: `git/.gitconfig` → `~/.gitconfig`
+Two files in the `git/` package:
+
+| File | Symlink target | Holds |
+| --- | --- | --- |
+| `git/.gitconfig` | `~/.gitconfig` | Identity, core behaviour, credentials |
+| `git/.config/git/config` | `~/.config/git/config` | Editor, delta, pull/push, aliases |
+
+Git reads `~/.config/git/config` first and `~/.gitconfig` second, so `~/.gitconfig`
+wins where both set a key.
 
 ---
 
@@ -17,19 +25,32 @@ user.email = 3741250+contento@users.noreply.github.com  (GitHub noreply)
 
 | Setting | Value |
 | --- | --- |
-| `core.autocrlf` | `input` (LF on checkout, unchanged on commit) |
+| `core.autocrlf` | `input` (CRLF becomes LF on commit; no conversion on checkout) |
 | `init.defaultBranch` | `main` |
 | `push.autoSetupRemote` | `true` — first push creates the upstream branch |
 | `fetch.prune` | `true` — remote-tracking branches deleted on the remote are pruned |
 | `merge.conflictstyle` | `zdiff3` — conflict markers include the merge base |
 | `rebase.autostash` | `true` — uncommitted changes are stashed around a rebase |
-| `credential.helper` | `gh auth git-credential` (GitHub CLI) for github.com/gist |
+| `credential.helper` | `gh auth git-credential` (GitHub CLI) for github.com/gist, `cache` elsewhere |
+| `credential.useHttpPath` | `true` for dev.azure.com — credentials are matched on the full repo path |
+
+From `~/.config/git/config`:
+
+| Setting | Value |
+| --- | --- |
+| `core.editor` / `merge.tool` | `nvim` |
+| `core.pager` | `delta` |
+| `diff.algorithm` | `histogram` |
+| `diff.colorMoved` | `default` |
+| `pull.rebase` | `true` |
+| `push.default` | `current` |
+| `rerere.enabled` | `true` — remembers conflict resolutions |
 
 ---
 
 ## Machine-specific overrides
 
-The last line of `.gitconfig` includes `~/.gitconfig.local`:
+The end of `.gitconfig` includes `~/.gitconfig.local`:
 
 ```ini
 [include]
@@ -44,25 +65,49 @@ symlink into the repo), restore it and move the setting into `~/.gitconfig.local
 
 ## Diff viewer (delta)
 
-Config: `delta/.config/git/delta/config` — a separate stow package from `git/`. The
-tracked `.gitconfig` does **not** set `core.pager`, so delta isn't wired in
-automatically; enable it per-machine via `~/.gitconfig.local` (see
-[Machine-specific overrides](#machine-specific-overrides) above):
-
-```ini
-[core]
-    pager = delta
-[interactive]
-    diffFilter = delta --color-only
-```
+`~/.config/git/config` sets delta as `core.pager` and `interactive.diffFilter`:
 
 | Setting | Value |
 | --- | --- |
 | `syntax-theme` | Dracula |
 | `side-by-side` | `true` |
-| `line-numbers` | `true`, green, boxed |
+| `line-numbers` | `true` |
 | `navigate` | `true` — jump between file diffs with `n` / `N` |
-| `decorations` | bold yellow commit/file headers, bold purple hunk headers |
+
+`delta` is a `full`-tier package, so install it with `./bootstrap.sh --all`.
+
+The separate `delta/` stow package (`~/.config/git/delta/config`) adds line-number
+formatting and decorations (bold yellow commit/file headers, bold purple hunk
+headers). No tracked file includes it. To use it, add this to `~/.gitconfig.local`:
+
+```ini
+[include]
+    path = ~/.config/git/delta/config
+```
+
+---
+
+## Git aliases
+
+Defined in `~/.config/git/config` and run as `git <alias>`:
+
+| Alias | Command |
+| --- | --- |
+| `s` | `status` |
+| `d` / `df` | `diff` |
+| `ds` / `dfs` | `diff --staged` |
+| `l` | `log --oneline --graph --decorate` |
+| `lg` | `log --oneline --graph --decorate -20` |
+| `ll` | one-line log with author and date |
+| `last` | `log -1 HEAD` |
+| `a` / `aa` | `add` / `add --all` |
+| `c` / `cm` / `ca` | `commit` / `commit -m` / `commit --amend` |
+| `amend` | `commit --amend --no-edit` |
+| `unstage` | `reset HEAD --` |
+| `co` / `cb` | `checkout` / `checkout -b` |
+| `sw` / `swc` | `switch` / `switch --create` |
+| `rb` / `rbi` | `rebase` / `rebase -i` |
+| `st` / `stp` / `stl` / `stpop` | `stash` / `stash push` / `stash list` / `stash pop` |
 
 ---
 

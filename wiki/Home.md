@@ -12,7 +12,7 @@ Personal dotfiles managed with [GNU Stow](https://www.gnu.org/software/stow/).
 ### Setup
 - [[Installation]] — fresh machine setup, step by step
 - [[Scripts]] — `bootstrap.sh`, `stow-all.sh`, `fix-ssh-perms.sh`, `sync-shell-configs.sh`, `backup-local.sh`
-- [[Makefile]] — `make bootstrap`, `make stow`, `make lint`, etc.
+- [[Scripts#Makefile|Makefile]] — `make bootstrap`, `make stow`, `make lint`, etc.
 - [[SSH]] — key management, permissions, agent setup
 - [Architecture](../README.md#architecture) — diagram of how the scripts, packages, and `$HOME` connect
 
@@ -26,7 +26,7 @@ Personal dotfiles managed with [GNU Stow](https://www.gnu.org/software/stow/).
 - [[Tools/Tmux]] — config, plugins, session management
 - [[Tools/Starship]] — prompt configuration
 - [[Tools/Git]] — global config, aliases, credential helper, delta diff viewer
-- [[Tools/Terminals]] — Kitty and Ghostty config
+- [[Tools/Terminals]] — Ghostty config and fonts
 - [[Tools/Yazi]] — file manager config
 - [[Tools/Zed]] — editor config, panels, agent settings
 
@@ -49,7 +49,7 @@ dotfiles/
 ├── editorconfig/         → ~/.editorconfig
 ├── fastfetch/            → ~/.config/fastfetch/
 ├── ghostty/              → ~/.config/ghostty/
-├── git/                  → ~/.gitconfig
+├── git/                  → ~/.gitconfig + ~/.config/git/config
 ├── mc/                   → ~/.config/mc/
 ├── nvim/                 → ~/.config/nvim/
 ├── nvm/                  → ~/.config/nvm/ (Node Version Manager)

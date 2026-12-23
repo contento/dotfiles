@@ -89,6 +89,7 @@ have been removed in favor of this dynamic approach.
 | fzf | `fzf --zsh` | `type fzf` |
 | zoxide | `zoxide init zsh` | `type zoxide` |
 | atuin | `atuin init zsh` | `type atuin` |
+| direnv | `direnv hook zsh` | `type direnv` |
 | NVM | source nvm.sh | `[ -s file ]` |
 
 ### System info

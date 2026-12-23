@@ -27,7 +27,7 @@ Ghostty is the primary terminal. GPU-accelerated, native macOS feel, fast startu
 
 ## Font
 
-Both terminals use **FiraCode Nerd Font Mono** for ligatures and icon support.
+Ghostty uses **FiraCode Nerd Font Mono** for ligatures and icon support.
 
 ### Install on macOS
 
@@ -52,4 +52,4 @@ fc-cache -fv
 
 ## Starship prompt
 
-Both terminals render the Starship prompt. See [[Tools/Starship]].
+The shells running in Ghostty render the Starship prompt. See [[Tools/Starship]].

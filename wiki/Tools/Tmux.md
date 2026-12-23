@@ -37,7 +37,7 @@ These work globally without a prefix. When the active pane is running nvim, the 
 | `C-j` | Move to pane below | Forwarded to nvim when in nvim |
 | `C-k` | Move to pane above | Forwarded to nvim when in nvim |
 | `C-\` | Last active pane | Forwarded to nvim when in nvim |
-| `prefix + l` | Move to right pane | Default tmux — `C-l` intentionally unbound to preserve clear-screen |
+| `prefix + l` | Last window | Default tmux. Use `prefix + →` to move to the right pane; `C-l` is left unbound so it still clears the screen |
 
 Also active in copy-mode-vi.
 
