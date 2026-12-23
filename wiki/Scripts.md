@@ -104,7 +104,7 @@ Options:
 
 ### What it does
 
-1. Discovers all subdirectories in the repo (excluding `logs/` and `wiki/` by default)
+1. Discovers all subdirectories in the repo (excluding `logs/` and `wiki/` by default; `_archive/` always)
 2. Runs `stow -D` (unstow) on all packages
 3. Runs `stow -R` (restow) on all packages, target `$HOME`
 

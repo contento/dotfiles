@@ -68,7 +68,6 @@ python3-pip        full  -                       python3-pip        python3-pip 
 rustup             full  rustup                  rustup             rustup             rustup
 shellcheck         full  shellcheck              shellcheck         ShellCheck         shellcheck # bash linter
 shfmt              full  shfmt                   shfmt              shfmt              shfmt      # shell formatter
-smug               full  smug                    smug               smug               smug       # tmux session manager
 superfile          full  superfile               brew               brew               brew       # TUI file manager; AUR package is stale
 tealdeer           full  tealdeer                tealdeer           tealdeer           tealdeer
 tuios              full  tuios                   brew               brew               brew       # terminal window manager

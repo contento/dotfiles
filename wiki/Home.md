@@ -55,13 +55,13 @@ dotfiles/
 ├── nvm/                  → ~/.config/nvm/ (Node Version Manager)
 ├── ripgrep/              → ~/.config/ripgrep/
 ├── shared/               → ~/.config/shell/ (env + aliases sourced by BOTH bash and zsh)
-├── smug/                 → ~/.config/smug/ (declarative tmux sessions)
 ├── starship/             → ~/.config/starship.toml
 ├── tmux/                 → ~/.config/tmux/
-├── vim/                  → ~/.vim/
+├── vim/                  → ~/.config/vim/ (+ ~/.vimrc for older Vim)
 ├── yazi/                 → ~/.config/yazi/
 ├── zed/                  → ~/.config/zed/
 ├── zsh/                  → ~/.zshenv + ~/.config/zsh/
+├── _archive/             → retired packages (never stowed)
 ├── .github/              → CI workflows
 ├── AGENTS.md             → AI-assistant instructions (Claude Code, Copilot, etc.)
 ├── Makefile              → Convenience targets
@@ -74,6 +74,6 @@ dotfiles/
 └── wiki/                 ← you are here
 ```
 
-Each top-level directory (except `logs/` and `wiki/`) is a Stow package. Running
+Each top-level directory (except `logs/`, `wiki/` and `_archive/`) is a Stow package. Running
 `stow-all.sh` symlinks all of them into `$HOME`. See
 [Architecture](../README.md#architecture) for how the scripts and packages fit together.

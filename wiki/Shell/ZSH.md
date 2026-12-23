@@ -31,7 +31,7 @@ Sourced on every zsh invocation (login, interactive, scripts).
 | `PAGER` | `most` → `less` | Guarded: falls back if `most` missing |
 | `EDITOR` | `nvim` → `vim` → `vi` | Guarded: cascading fallback |
 | `FZF_DEFAULT_COMMAND` | `fd --hidden …` | Only set when both `fd` and `fzf` exist |
-| `PROJECTS_DIR` | `~/projects/contento` | Root for smug session configs — set in `shared-env.sh`, shared with bash |
+| `PROJECTS_DIR` | `~/projects/contento` | Projects root — set in `shared-env.sh`, shared with bash |
 
 ---
 

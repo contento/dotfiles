@@ -13,13 +13,13 @@ Personal dotfiles managed with GNU Stow. The repo is **public**.
 
 Each top-level directory is a Stow package mirroring `$HOME`
 (`nvim/.config/nvim/init.lua` → `~/.config/nvim/init.lua`). Non-package directories:
-`logs/`, `wiki/`, `.github/`, `.claude/`, `.vscode/`.
+`_archive/` (retired packages), `logs/`, `wiki/`, `.github/`, `.claude/`, `.vscode/`.
 
 | Path | Purpose |
 |---|---|
 | `bootstrap.sh` | Installs packages per platform (`--all`, `--dry-run`) |
 | `packages.txt` | Package manifest read by `bootstrap.sh` |
-| `stow-all.sh` | Unstows then restows every package (excludes `logs`, `wiki`) |
+| `stow-all.sh` | Unstows then restows every package (excludes `logs`, `wiki`, `_archive`) |
 | `sync-shell-configs.sh` | Reports drift between bash and zsh configs |
 | `backup-local.sh` | Private backup of machine-local files (incl. `~/.ssh`) |
 | `fix-ssh-perms.sh` | Fixes `~/.ssh` permissions |

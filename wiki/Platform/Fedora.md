@@ -36,7 +36,7 @@ other platforms:
 | `shellcheck` | `ShellCheck` |
 | `vim` | `vim-enhanced` |
 
-Tools not in the Fedora repos (e.g. `lazygit`, `yazi`, `smug`, `pfetch-rs`)
+Tools not in the Fedora repos (e.g. `lazygit`, `yazi`, `pfetch-rs`)
 fall back to Homebrew, so install brew (`--all` does this) if you want them.
 Ghostty is installed from the `scottames/ghostty` COPR repository because its
 Homebrew cask requires macOS.

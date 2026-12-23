@@ -29,13 +29,13 @@ dotfiles/
 ├── nvim/                 # Neovim (LazyVim) config
 ├── ripgrep/              # ripgrep config
 ├── shared/               # shared env + aliases sourced by BOTH bash and zsh
-├── smug/                 # Smug declarative tmux session configs
 ├── starship/             # Starship prompt config
 ├── tmux/                 # tmux config + TPM
 ├── vim/                  # Vim config
 ├── yazi/                 # Yazi file manager config
 ├── zed/                  # Zed editor config
 ├── zsh/                  # zsh config (primary shell)
+├── _archive/             # retired packages (never stowed)
 ├── wiki/                 # Obsidian knowledge base
 ├── .github/              # CI workflows
 ├── AGENTS.md             # AI-assistant instructions (Claude Code, Copilot, etc.)
@@ -56,7 +56,7 @@ flowchart TD
     end
 
     subgraph Symlink["Symlink configs"]
-        ST["stow-all.sh"] -->|stow| PK["20 packages<br/>(repo = source of truth)"]
+        ST["stow-all.sh"] -->|stow| PK["19 packages<br/>(repo = source of truth)"]
         PK -->|symlink| HOME["$HOME<br/>macOS · Ubuntu · Fedora · Arch"]
         SH["shared/"] -.->|sourced by| BASH["bash/.bashrc"]
         SH -.->|sourced by| ZSH["zsh/.zshrc"]
@@ -71,7 +71,7 @@ flowchart TD
     end
 ```
 
-Solid arrows write or create; dashed arrows only read. `shared/` is one of the 20 stow
+Solid arrows write or create; dashed arrows only read. `shared/` is one of the 19 stow
 packages, but instead of being symlinked to a single target it's sourced directly by both
 `bash/.bashrc` and `zsh/.config/zsh/.zshrc` — see [Shell Setup](#shell-setup).
 
@@ -199,7 +199,8 @@ Logs are written to `logs/bootstrap-YYYY-MM-DD.log`.
 ### `stow-all.sh`
 
 Unstows and re-stows all config packages into `$HOME` using GNU Stow.
-Skips the `logs/` and `wiki/` directories by default.
+Skips the `logs/` and `wiki/` directories by default, and always skips
+[`_archive/`](_archive/README.md).
 
 ```
 Options:
@@ -307,7 +308,6 @@ Reference of CLI tools installed by `bootstrap.sh`. All work on macOS, Ubuntu/De
 | [fzf](https://github.com/junegunn/fzf) | Fuzzy finder |
 | [direnv](https://direnv.net) | Per-directory environment variables |
 | [keychain](https://www.funtoo.org/Keychain) | SSH / GPG agent manager |
-| [smug](https://github.com/ivaaan/smug) | Declarative tmux session manager |
 
 ### File navigation & search
 

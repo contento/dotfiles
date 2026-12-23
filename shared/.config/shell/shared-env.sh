@@ -3,7 +3,7 @@
 # Sets PROJECTS_DIR and BACKUP_FOLDER
 # shellcheck shell=bash
 
-# Project directories — used by smug session configs.
+# Project directories.
 # Single source of truth for both shells; do not override in .bashrc/.zshrc.
 export PROJECTS_DIR="$HOME/projects/contento"
 

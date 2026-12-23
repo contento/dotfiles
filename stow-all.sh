@@ -19,6 +19,7 @@ show_help() {
   echo "  --dry-run           Simulate the stow command without making changes"
   echo "  --verbose           Enable verbose output"
   echo "  --exclude=DIRS      Comma-separated list of dirs to exclude (replaces default: logs,wiki)"
+  echo "                      _archive is always excluded"
   echo "  --help              Show this help message"
   exit 0
 }
@@ -50,6 +51,9 @@ if ! command -v stow &>/dev/null; then
   echo "Error: 'stow' is not installed. Please install it and try again."
   exit 1
 fi
+
+# _archive holds retired packages: never stow it, even with --exclude
+exclude_dirs+=("_archive")
 
 # Build the exclusion pattern
 if [[ ${#exclude_dirs[@]} -gt 0 ]]; then
