@@ -21,7 +21,8 @@ Config: `yazi/.config/yazi/yazi.toml` → `~/.config/yazi/yazi.toml`
 |---|---|---|
 | `z` | Zoxide jump | Fuzzy-jump to directory from history |
 | `.` | Toggle hidden | Show/hide dotfiles |
-| `p` | Trash | Move to system trash instead of permanent delete |
+| `d` | Trash | Yazi default: move to system trash (`D` deletes permanently) |
+| `p` | Paste | Yazi default |
 | `e` / `enter` | Edit | Open file in Neovim |
 
 ---
