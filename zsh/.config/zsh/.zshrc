@@ -153,7 +153,7 @@ show_system_info() {
   if type pfetch >/dev/null; then
     pfetch
   elif type fastfetch >/dev/null; then
-    fastfetch --config $XDG_CONFIG_HOME/fastfetch/config.jsonc
+    fastfetch
   fi
 }
 # Execute all setup functions

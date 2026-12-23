@@ -5,10 +5,13 @@
     "separator",
     "os",
     "host",
+    "kernel",
     "uptime",
+    "shell",
+    "terminal",
     "cpu",
     "memory",
-    "disk",
+    { "type": "disk", "folders": "/" },
     "colors"
   ]
 }
